@@ -1,0 +1,11 @@
+// Run inside the existing n8n container: read-only SQLite, allow-listed output only.
+async function main() {
+const {DatabaseSync}=await import('node:sqlite');
+const d=new DatabaseSync('/home/node/.n8n/database.sqlite',{readOnly:true});
+function decode(raw){const a=JSON.parse(raw),seen=new Map();function dec(x){if(typeof x==='string'&&/^\d+$/.test(x)&&+x<a.length){if(seen.has(x))return seen.get(x);const v=a[+x];if(v&&typeof v==='object'){const o=Array.isArray(v)?[]:{};seen.set(x,o);for(const[k,z]of Object.entries(v))o[k]=dec(z);return o;}return v;}return x;}return dec('0');}
+const workflows=d.prepare('select w.id,w.name,w.active,w.activeVersionId,w.settings,h.nodes from workflow_entity w join workflow_history h on h.versionId=w.activeVersionId').all().map(w=>({id:w.id,name:w.name,active:!!w.active,publishedVersion:w.activeVersionId,settings:JSON.parse(w.settings),nodes:JSON.parse(w.nodes).map(n=>({type:n.type,name:n.name,url:n.parameters.url,method:n.parameters.method,rule:n.parameters.rule,authentication:n.parameters.authentication,genericAuthType:n.parameters.genericAuthType,timeout:n.parameters.options?.timeout,credentialConfigured:!!n.credentials,retryOnFail:n.retryOnFail,maxTries:n.maxTries,waitBetweenTries:n.waitBetweenTries}))}));
+const executions=d.prepare("select e.id,e.status,e.startedAt,e.workflowVersionId,x.data from execution_entity e join execution_data x on x.executionId=e.id where e.status='success' and e.startedAt>='2026-11-24 05:03:43' and e.startedAt<='2026-11-24 05:10:00' order by e.id").all().map(e=>{const rd=decode(e.data).resultData;const runs=rd?.runData?.['Claim and process durable job']??[];return{id:e.id,status:e.status,startedAt:e.startedAt,workflowVersionId:e.workflowVersionId,outputs:runs.flatMap(r=>(r.data?.main?.[0]??[]).map(item=>{const j=item.json??{};return{run:j.run,synthetic:j.synthetic?.map(s=>({jobId:s.jobId,sessionId:s.sessionId,caseId:s.caseId,status:s.status})),investigation:j.investigation?{processed:j.investigation.processed,jobId:j.investigation.jobId,caseId:j.investigation.caseId,status:j.investigation.status,error:j.investigation.error}:undefined,runId:j.runId};}))};});
+console.log(JSON.stringify({at:new Date().toISOString(),workflows,executions},null,2));d.close();
+
+}
+main().catch(() => { console.error("Read-only n8n evidence extraction failed."); process.exitCode = 1; });

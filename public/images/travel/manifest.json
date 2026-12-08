@@ -1,0 +1,48 @@
+{
+  "reviewedOn": "2026-11-23",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license",
+  "termsUrl": "https://unsplash.com/terms",
+  "attributionRequired": false,
+  "restrictions": [
+    "No sale of unmodified images",
+    "No competing image library",
+    "Copyright license does not grant trademark, recognizable-person or artwork rights; no endorsement is implied"
+  ],
+  "usage": "Contextual travel photography, never evidence of an offer or booked itinerary. No recognizable-person testimonial or brand endorsement.",
+  "assets": [
+    {
+      "file": "above-clouds.webp",
+      "photographer": "Samuel T",
+      "source": "https://unsplash.com/photos/XYJ2JZrj0kg",
+      "download": "https://images.unsplash.com/photo-1507132061812-10af4383b1c2?auto=format&fit=crop&fm=webp&w=1600&q=78",
+      "width": 1600,
+      "height": 900,
+      "bytes": 59178,
+      "sha256": "37c627a251b475383faea5c0b5fee90e465540b0bd5336815ead42cafddf804c",
+      "processing": "WebP, resized via Unsplash image CDN; responsive Next.js optimization and layout cropping"
+    },
+    {
+      "file": "terminal.webp",
+      "photographer": "MChe Lee",
+      "source": "https://unsplash.com/photos/Jw5c-TqQ1vM",
+      "download": "https://images.unsplash.com/photo-1773734884935-c8a285a313c9?auto=format&fit=crop&fm=webp&w=1000&q=75",
+      "width": 1000,
+      "height": 667,
+      "bytes": 129646,
+      "sha256": "76a3d1956acc666c15fa03d4dbc6674daedd0213e5fd44ab688c11ba81e491e7",
+      "processing": "WebP, resized via Unsplash image CDN; responsive Next.js optimization and layout cropping"
+    },
+    {
+      "file": "coast.webp",
+      "photographer": "Graddes",
+      "source": "https://unsplash.com/photos/Uv6hsAgGR_U",
+      "download": "https://images.unsplash.com/photo-1725900737063-a2e8e18fc55b?auto=format&fit=crop&fm=webp&w=1000&q=75",
+      "width": 1000,
+      "height": 750,
+      "bytes": 198508,
+      "sha256": "c456b2baa0f217859f2ef06b06e836a7929a44d7d621549704aa52e3a282d05f",
+      "processing": "WebP, resized via Unsplash image CDN; responsive Next.js optimization and layout cropping"
+    }
+  ]
+}

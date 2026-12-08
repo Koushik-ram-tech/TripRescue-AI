@@ -1,0 +1,132 @@
+{
+  "name": "TripRescue \u00b7 durable recovery and reporter",
+  "active": false,
+  "nodes": [
+    {
+      "id": "schedule",
+      "name": "Every minute",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 0],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "webhook",
+      "name": "Authenticated event trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 180],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "triprescue-event",
+        "authentication": "headerAuth",
+        "responseMode": "onReceived"
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "CONFIGURE_IN_N8N",
+          "name": "TripRescue worker header"
+        }
+      }
+    },
+    {
+      "id": "claim-and-process-durable-job",
+      "name": "Claim and process durable job",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [280, 0],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "CONFIGURE_IN_N8N",
+          "name": "TripRescue worker header"
+        }
+      },
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.TRIPRESCUE_APP_ORIGIN }}/api/v1/worker/run",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "id": "build-operational-report",
+      "name": "Build operational report",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [560, 0],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "CONFIGURE_IN_N8N",
+          "name": "TripRescue worker header"
+        }
+      },
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.TRIPRESCUE_APP_ORIGIN }}/api/v1/worker/report",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    }
+  ],
+  "connections": {
+    "Every minute": {
+      "main": [
+        [
+          {
+            "node": "Claim and process durable job",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Authenticated event trigger": {
+      "main": [
+        [
+          {
+            "node": "Claim and process durable job",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claim and process durable job": {
+      "main": [
+        [
+          {
+            "node": "Build operational report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "all"
+  }
+}

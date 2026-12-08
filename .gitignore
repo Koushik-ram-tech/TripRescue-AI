@@ -1,0 +1,48 @@
+node_modules/
+.next/
+.triprescue/
+.env*
+!.env.example
+coverage/
+playwright-report/
+test-results/
+backups/
+artifacts/
+*.tsbuildinfo
+.DS_Store
+
+# Local runtime, database, credentials and generated files
+*.log
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.dump
+*.pem
+*.key
+*.p12
+*.pfx
+.vercel/
+.turbo/
+__pycache__/
+*.pyc
+
+# Unused third-party design reference; attribution retained in docs/licenses
+/nexus-studio-main/
+
+# Official snapshots and extracted text: redistribution permission pending
+/data/policies/*.pdf
+/data/policies/*.html
+/data/policies/corpus.json
+
+# Never publish tunnel credentials or unlicensed faculty slide decks
+.ngrok/
+.ngrok2/
+ngrok.yml
+ngrok.yaml
+ngrok*.json
+**/ngrok.yml
+**/ngrok.yaml
+/Uplift AI - Student Project Execution & Product Escalation Blueprint.pptx

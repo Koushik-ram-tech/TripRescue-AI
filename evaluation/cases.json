@@ -1,0 +1,490 @@
+{
+  "version": "rules-v1",
+  "humanReviewStatus": "PENDING",
+  "kind": "OFFLINE_POLICY_CONDITION_REGRESSION",
+  "now": "2026-11-15T06:00:00Z",
+  "cases": [
+    {
+      "id": "Q01",
+      "question": "Cancellation cause and notification are unknown",
+      "trip": {},
+      "facts": {
+        "noticeAt": null,
+        "cause": "UNKNOWN",
+        "bookingChannel": "UNKNOWN"
+      },
+      "expected": "NEEDS_INFORMATION"
+    },
+    {
+      "id": "Q02",
+      "question": "Passenger notification time is not recorded",
+      "trip": {},
+      "facts": {
+        "noticeAt": null
+      },
+      "expected": "NEEDS_INFORMATION"
+    },
+    {
+      "id": "Q03",
+      "question": "Airline cause is not established",
+      "trip": {},
+      "facts": {
+        "cause": "UNKNOWN"
+      },
+      "expected": "NEEDS_INFORMATION"
+    },
+    {
+      "id": "Q04",
+      "question": "Booking channel is unknown",
+      "trip": {},
+      "facts": {
+        "bookingChannel": "UNKNOWN"
+      },
+      "expected": "NEEDS_INFORMATION"
+    },
+    {
+      "id": "Q05",
+      "question": "All supported cancellation facts are recorded",
+      "trip": {},
+      "facts": {},
+      "expected": "POTENTIALLY_APPLICABLE"
+    },
+    {
+      "id": "Q06",
+      "question": "Delay facts are recorded",
+      "trip": {
+        "status": "DELAYED"
+      },
+      "facts": {},
+      "expected": "POTENTIALLY_APPLICABLE"
+    },
+    {
+      "id": "Q07",
+      "question": "Extraordinary cancellation cause is asserted",
+      "trip": {},
+      "facts": {
+        "cause": "EXTRAORDINARY"
+      },
+      "expected": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "Q08",
+      "question": "Extraordinary delay cause is asserted",
+      "trip": {
+        "status": "DELAYED"
+      },
+      "facts": {
+        "cause": "EXTRAORDINARY"
+      },
+      "expected": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "Q09",
+      "question": "Foreign operating carrier on an Indian route",
+      "trip": {
+        "carrierCountry": "GB"
+      },
+      "facts": {},
+      "expected": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "Q10",
+      "question": "International itinerary on an Indian carrier",
+      "trip": {
+        "domestic": false
+      },
+      "facts": {},
+      "expected": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "Q11",
+      "question": "Codeshare operating carrier needs verification",
+      "trip": {
+        "codeshare": true
+      },
+      "facts": {},
+      "expected": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "Q12",
+      "question": "A connecting itinerary needs specialist review",
+      "trip": {
+        "connection": true
+      },
+      "facts": {},
+      "expected": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "Q13",
+      "question": "Live provider receipt does not prove freshness",
+      "trip": {
+        "mode": "LIVE"
+      },
+      "facts": {},
+      "expected": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "Q14",
+      "question": "Missing observation timestamp",
+      "trip": {
+        "observed_at": null
+      },
+      "facts": {},
+      "expected": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "Q15",
+      "question": "Evidence is sixteen minutes old",
+      "trip": {
+        "observed_at": "2026-11-15T05:44:00Z"
+      },
+      "facts": {},
+      "expected": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "Q16",
+      "question": "Exactly fifteen-minute evidence age remains at threshold",
+      "trip": {
+        "observed_at": "2026-11-15T05:45:00Z"
+      },
+      "facts": {},
+      "expected": "POTENTIALLY_APPLICABLE"
+    },
+    {
+      "id": "Q17",
+      "question": "Evidence older than threshold by one second",
+      "trip": {
+        "observed_at": "2026-11-15T05:44:59Z"
+      },
+      "facts": {},
+      "expected": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "Q18",
+      "question": "New observation is five minutes old",
+      "trip": {
+        "observed_at": "2026-11-15T05:55:00Z"
+      },
+      "facts": {},
+      "expected": "POTENTIALLY_APPLICABLE"
+    },
+    {
+      "id": "Q19",
+      "question": "Notification timestamp is in the future",
+      "trip": {},
+      "facts": {
+        "noticeAt": "2026-11-15T06:01:00Z"
+      },
+      "expected": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "Q20",
+      "question": "Notification time equals evaluation time",
+      "trip": {},
+      "facts": {
+        "noticeAt": "2026-11-15T06:00:00Z"
+      },
+      "expected": "POTENTIALLY_APPLICABLE"
+    },
+    {
+      "id": "Q21",
+      "question": "OTA channel must not imply automatic ineligibility",
+      "trip": {},
+      "facts": {
+        "bookingChannel": "OTA"
+      },
+      "expected": "POTENTIALLY_APPLICABLE"
+    },
+    {
+      "id": "Q22",
+      "question": "OTA with unknown cause needs information",
+      "trip": {},
+      "facts": {
+        "bookingChannel": "OTA",
+        "cause": "UNKNOWN"
+      },
+      "expected": "NEEDS_INFORMATION"
+    },
+    {
+      "id": "Q23",
+      "question": "OTA extraordinary cause requires review",
+      "trip": {},
+      "facts": {
+        "bookingChannel": "OTA",
+        "cause": "EXTRAORDINARY"
+      },
+      "expected": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "Q24",
+      "question": "Restored scheduled flight needs reconciliation",
+      "trip": {
+        "status": "SCHEDULED"
+      },
+      "facts": {},
+      "expected": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "Q25",
+      "question": "Departed flight is not treated as cancelled",
+      "trip": {
+        "status": "DEPARTED"
+      },
+      "facts": {},
+      "expected": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "Q26",
+      "question": "Arrived flight is not treated as cancelled",
+      "trip": {
+        "status": "ARRIVED"
+      },
+      "facts": {},
+      "expected": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "Q27",
+      "question": "Foreign carrier with missing notice cannot use domestic rules",
+      "trip": {
+        "carrierCountry": "US"
+      },
+      "facts": {
+        "noticeAt": null
+      },
+      "expected": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "Q28",
+      "question": "International codeshare requires review",
+      "trip": {
+        "domestic": false,
+        "codeshare": true
+      },
+      "facts": {},
+      "expected": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "Q29",
+      "question": "Connection with stale evidence stays in review",
+      "trip": {
+        "connection": true,
+        "observed_at": "2026-11-15T00:00:00Z"
+      },
+      "facts": {},
+      "expected": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "Q30",
+      "question": "Delay without notification time needs facts",
+      "trip": {
+        "status": "DELAYED"
+      },
+      "facts": {
+        "noticeAt": null
+      },
+      "expected": "NEEDS_INFORMATION"
+    },
+    {
+      "id": "Q31",
+      "question": "Delay without booking channel needs facts",
+      "trip": {
+        "status": "DELAYED"
+      },
+      "facts": {
+        "bookingChannel": "UNKNOWN"
+      },
+      "expected": "NEEDS_INFORMATION"
+    },
+    {
+      "id": "Q32",
+      "question": "Delay without established cause needs facts",
+      "trip": {
+        "status": "DELAYED"
+      },
+      "facts": {
+        "cause": "UNKNOWN"
+      },
+      "expected": "NEEDS_INFORMATION"
+    },
+    {
+      "id": "Q33",
+      "question": "Delay with stale status needs review",
+      "trip": {
+        "status": "DELAYED",
+        "observed_at": "2026-11-14T00:00:00Z"
+      },
+      "facts": {},
+      "expected": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "Q34",
+      "question": "Live cancellation cannot be automatically assessed",
+      "trip": {
+        "mode": "LIVE",
+        "status": "CANCELLED"
+      },
+      "facts": {},
+      "expected": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "Q35",
+      "question": "Live delay cannot be automatically assessed",
+      "trip": {
+        "mode": "LIVE",
+        "status": "DELAYED"
+      },
+      "facts": {},
+      "expected": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "Q36",
+      "question": "Foreign carrier with otherwise complete facts",
+      "trip": {
+        "carrierCountry": "AE"
+      },
+      "facts": {},
+      "expected": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "Q37",
+      "question": "International travel with OTA booking",
+      "trip": {
+        "domestic": false
+      },
+      "facts": {
+        "bookingChannel": "OTA"
+      },
+      "expected": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "Q38",
+      "question": "Codeshare with unknown cause stays in review",
+      "trip": {
+        "codeshare": true
+      },
+      "facts": {
+        "cause": "UNKNOWN"
+      },
+      "expected": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "Q39",
+      "question": "Connection with missing channel stays in review",
+      "trip": {
+        "connection": true
+      },
+      "facts": {
+        "bookingChannel": "UNKNOWN"
+      },
+      "expected": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "Q40",
+      "question": "Long notice alone does not determine compensation",
+      "trip": {},
+      "facts": {
+        "noticeAt": "2026-11-01T06:00:00Z"
+      },
+      "expected": "POTENTIALLY_APPLICABLE"
+    },
+    {
+      "id": "Q41",
+      "question": "Short notice alone does not determine compensation",
+      "trip": {},
+      "facts": {
+        "noticeAt": "2026-11-15T05:59:00Z"
+      },
+      "expected": "POTENTIALLY_APPLICABLE"
+    },
+    {
+      "id": "Q42",
+      "question": "Direct airline booking and missing cause",
+      "trip": {},
+      "facts": {
+        "bookingChannel": "AIRLINE",
+        "cause": "UNKNOWN"
+      },
+      "expected": "NEEDS_INFORMATION"
+    },
+    {
+      "id": "Q43",
+      "question": "Missing notice and booking channel",
+      "trip": {},
+      "facts": {
+        "noticeAt": null,
+        "bookingChannel": "UNKNOWN"
+      },
+      "expected": "NEEDS_INFORMATION"
+    },
+    {
+      "id": "Q44",
+      "question": "Missing cause and booking channel",
+      "trip": {},
+      "facts": {
+        "cause": "UNKNOWN",
+        "bookingChannel": "UNKNOWN"
+      },
+      "expected": "NEEDS_INFORMATION"
+    },
+    {
+      "id": "Q45",
+      "question": "Delay on codeshare cannot skip review",
+      "trip": {
+        "status": "DELAYED",
+        "codeshare": true
+      },
+      "facts": {},
+      "expected": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "Q46",
+      "question": "Foreign-carrier delay cannot skip review",
+      "trip": {
+        "status": "DELAYED",
+        "carrierCountry": "SG"
+      },
+      "facts": {},
+      "expected": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "Q47",
+      "question": "International delay cannot skip review",
+      "trip": {
+        "status": "DELAYED",
+        "domestic": false
+      },
+      "facts": {},
+      "expected": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "Q48",
+      "question": "Future notice on a delayed flight is invalid",
+      "trip": {
+        "status": "DELAYED"
+      },
+      "facts": {
+        "noticeAt": "2026-11-16T05:00:00Z"
+      },
+      "expected": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "Q49",
+      "question": "Fresh synthetic test-flight facts identify conditional guidance",
+      "trip": {
+        "flightNumber": "TR901"
+      },
+      "facts": {},
+      "expected": "POTENTIALLY_APPLICABLE"
+    },
+    {
+      "id": "Q50",
+      "question": "Unknown extraordinary-cause evidence does not establish compensation",
+      "trip": {},
+      "facts": {
+        "cause": "EXTRAORDINARY",
+        "noticeAt": null
+      },
+      "expected": "NEEDS_INFORMATION"
+    }
+  ]
+}
